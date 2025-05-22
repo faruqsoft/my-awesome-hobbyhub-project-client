@@ -1,87 +1,103 @@
-import { useEffect, useState, useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../context/AuthProvider";
 import toast from "react-hot-toast";
 import { Link } from "react-router-dom";
 
 const MyGroups = () => {
-  const { user } = useContext(AuthContext);
+  const { user, loading } = useContext(AuthContext);
   const [groups, setGroups] = useState([]);
-  const [loading, setLoading] = useState(true);
-
- const fetchGroups = async () => {
-  try {
-    const res = await fetch(`http://localhost:5000/myGroups?email=${user.email}`);
-    const data = await res.json();
-
-    // ✅ Ensure it's an array before setting state
-    setGroups(Array.isArray(data) ? data : []);
-  } catch (err) {
-    toast.error("Failed to load groups.");
-  } finally {
-    setLoading(false);
-  }
-};
-
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     if (user?.email) {
-      fetchGroups();
+      fetch(`http://localhost:5000/myGroups?email=${user.email}`)
+        .then((res) => res.json())
+        .then((data) => {
+          console.log("Fetched groups:", data);
+          setGroups(data);
+          setIsLoading(false);
+        })
+        .catch((err) => {
+          console.error("Failed to fetch groups:", err);
+          setIsLoading(false);
+        });
     }
   }, [user]);
 
+  if (loading || isLoading) {
+    return <p className="text-center mt-10">Loading your groups...</p>;
+  }
+ console.log("Logged-in user email:", user?.email);
+  console.log("Fetched groups:", groups);
+ 
+
+
   const handleDelete = async (id) => {
-    const confirm = window.confirm("Are you sure you want to delete this group?");
-    if (!confirm) return;
+    const confirmDelete = window.confirm("Are you sure you want to delete this group?");
+    if (!confirmDelete) return;
 
     try {
-      const res = await fetch(`http://localhost:5000/groups/${id}`, { method: "DELETE" });
+      const res = await fetch(`http://localhost:5000/groups/${id}`, {
+        method: "DELETE",
+      });
+
       const data = await res.json();
       if (data.deletedCount > 0) {
-        toast.success("Group deleted successfully!");
-        fetchGroups(); // Refresh list
+        toast.success("Group deleted!");
+        setGroups((prev) => prev.filter((group) => group._id !== id)); // Remove from UI
       } else {
-        toast.error("Failed to delete group.");
+        toast.error("Failed to delete group");
       }
     } catch (err) {
-      toast.error("Error deleting group.");
+      toast.error("Server error during delete");
     }
   };
 
-  if (loading) return <p className="text-center">Loading...</p>;
+  if (loading) {
+    return <div className="text-center mt-10">Loading your groups...</div>;
+  }
 
   return (
-    <div className="p-5">
+    <div className="max-w-6xl mx-auto p-5">
       <h2 className="text-2xl font-bold mb-4">My Created Groups</h2>
-      <div className="overflow-x-auto">
-        <table className="table w-full">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Group Name</th>
-              <th>Category</th>
-              <th>Max Members</th>
-              <th>Start Date</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {groups.map((group, idx) => (
-              <tr key={group._id}>
-                <td>{idx + 1}</td>
-                <td>{group.groupName}</td>
-                <td>{group.category}</td>
-                <td>{group.maxMembers}</td>
-                <td>{group.startDate}</td>
-                <td className="space-x-2">
-                  <Link to={`/updateGroup/${group._id}`} className="btn btn-sm btn-warning">Update</Link>
-                  <button onClick={() => handleDelete(group._id)} className="btn btn-sm btn-error">Delete</button>
-                </td>
+      {groups.length === 0 ? (
+        <p>You haven’t created any groups yet.</p>
+      ) : (
+        <div className="overflow-x-auto">
+          <table className="table table-zebra w-full">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Group Name</th>
+                <th>Category</th>
+                <th>Start Date</th>
+                <th>Actions</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-        {groups.length === 0 && <p className="text-center mt-4">No groups found.</p>}
-      </div>
+            </thead>
+            <tbody>
+              {groups.map((group, index) => (
+                <tr key={group._id}>
+                  <td>{index + 1}</td>
+                  <td>{group.groupName}</td>
+                  <td>{group.category}</td>
+                  <td>{group.startDate}</td>
+                  <td>
+                    <Link to={`/updateGroup/${group._id}`} className="btn btn-sm btn-warning mr-2">
+                      Update
+                    </Link>
+                    <button
+                      onClick={() => handleDelete(group._id)}
+                      className="btn btn-sm btn-error"
+                    >
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   );
 };

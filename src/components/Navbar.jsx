@@ -32,7 +32,7 @@ const Navbar = () => {
                 alt="User"
                 className="w-8 h-8 rounded-full border-2"
               />
-              <div className="absolute hidden group-hover:block bg-white text-black p-2 rounded shadow top-10 right-0 z-10">
+              <div className="absolute hidden group-hover:block bg-white text-black p-2 rounded shadow top-4 right-0 z-10">
                 {user.displayName}
                 <button
                   onClick={logout}

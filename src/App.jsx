@@ -34,11 +34,12 @@ function App() {
           } />
        </Route>
 
-       <Route path="/myGroups" element={
-          <PrivateRoute>
-            <MyGroups />
-          </PrivateRoute>
-        } />
+      <Route path="/myGroups" element={
+        <PrivateRoute>
+          <MyGroups />
+        </PrivateRoute>
+      } />
+
 
         <Route path="/updateGroup/:id" element={
           <PrivateRoute>
