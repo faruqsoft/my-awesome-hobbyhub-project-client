@@ -7,6 +7,9 @@ import CreateGroup from "./pages/CreateGroup";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import PrivateRoute from './routes/PrivateRoute';
+import GroupDetails from "./pages/GroupDetails";
+import UpdateGroup from './pages/UpdateGroup';
+import NotFound from './pages/NotFound';
 
 function App() {
   return (
@@ -18,10 +21,32 @@ function App() {
         <Route path="myGroups" element={<MyGroups />} />
         <Route path="login" element={<Login />} />
         <Route path="register" element={<Register />} />
-        <Route path="*" element={<h1 className="text-center text-2xl mt-10">404 Not Found</h1>} />
+        <Route path="*" element={<NotFound/>} />
+
         <Route path="createGroup" element={<PrivateRoute><CreateGroup /></PrivateRoute>} />
         <Route path="myGroups" element={<PrivateRoute><MyGroups /></PrivateRoute>} />
-      </Route>
+        <Route path="/groups" element={<AllGroups />} />
+
+        <Route path="/group/:id" element={
+            <PrivateRoute>
+              <GroupDetails/>
+            </PrivateRoute>
+          } />
+       </Route>
+
+       <Route path="/myGroups" element={
+          <PrivateRoute>
+            <MyGroups />
+          </PrivateRoute>
+        } />
+
+        <Route path="/updateGroup/:id" element={
+          <PrivateRoute>
+            <UpdateGroup/>
+          </PrivateRoute>
+        } />
+
+
     </Routes>
   );
 }
