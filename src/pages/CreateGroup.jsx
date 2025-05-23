@@ -1,8 +1,11 @@
 import { useContext } from "react";
 import { AuthContext } from "../context/AuthProvider";
 import toast from "react-hot-toast";
+import React, { useState, useEffect } from "react";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 const CreateGroup = () => {
+   const [loading, setLoading] = useState(true);
   const { user } = useContext(AuthContext);
 
 const handleSubmit = async (e) => {
@@ -42,6 +45,19 @@ const handleSubmit = async (e) => {
   }
 };
 
+  useEffect(() => {
+    // Simulate data fetching or add actual logic here
+    const fetchData = async () => {
+      // Simulate delay
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      setLoading(false);
+    };
+    fetchData();
+  }, []);
+
+  if (loading) {
+    return <LoadingSpinner />; // ✅ use it safely now
+  }
 
   return (
     <div className="max-w-xl mx-auto p-5">

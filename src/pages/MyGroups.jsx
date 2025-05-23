@@ -2,6 +2,7 @@ import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../context/AuthProvider";
 import toast from "react-hot-toast";
 import { Link } from "react-router-dom";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 const MyGroups = () => {
   const { user, loading } = useContext(AuthContext);
@@ -25,7 +26,7 @@ const MyGroups = () => {
   }, [user]);
 
   if (loading || isLoading) {
-    return <p className="text-center mt-10">Loading your groups...</p>;
+    return <LoadingSpinner />;
   }
  console.log("Logged-in user email:", user?.email);
   console.log("Fetched groups:", groups);

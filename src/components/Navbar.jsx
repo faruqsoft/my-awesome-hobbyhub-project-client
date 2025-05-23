@@ -9,8 +9,20 @@ const Navbar = () => {
   return (
     <nav className="bg-blue-600 text-white shadow-md">
       <div className="container mx-auto flex items-center justify-between p-4">
-          <div className="name">
+          <div className="name space-x-2">
                     <Link to="/" className="text-xl font-bold">🎨 HobbyHub</Link>
+                    {/* theme */}
+            <input
+                type="checkbox"
+                className="toggle"
+                onChange={(e) =>
+                  document.documentElement.setAttribute(
+                    "data-theme",
+                    e.target.checked ? "dark" : "light"
+                  )
+                }
+              />
+
           </div>
 
        
@@ -28,6 +40,7 @@ const Navbar = () => {
           <div className="log-reg space-x-4">
                     {!user ? (
             <>
+            
               <NavLink to="/login" className="hover:underline">Login</NavLink>
               <NavLink to="/register" className="hover:underline">Register</NavLink>
             </>
