@@ -9,18 +9,24 @@ const Navbar = () => {
   return (
     <nav className="bg-blue-600 text-white shadow-md">
       <div className="container mx-auto flex items-center justify-between p-4">
-        <Link to="/" className="text-xl font-bold">🎨 HobbyHub</Link>
+          <div className="name">
+                    <Link to="/" className="text-xl font-bold">🎨 HobbyHub</Link>
+          </div>
 
-        <ul className="flex space-x-4 items-center">
-          <NavLink to="/" className="hover:underline">Home</NavLink>
-          <NavLink to="/groups" className="hover:underline">All Groups</NavLink>
-          {user && (
-            <>
-              <NavLink to="/createGroup" className="hover:underline">Create Group</NavLink>
-              <NavLink to="/myGroups" className="hover:underline">My Groups</NavLink>
-            </>
-          )}
-          {!user ? (
+       
+            <div className="middle-show space-x-4">
+                <NavLink to="/" className="hover:underline">Home</NavLink>
+                <NavLink to="/groups" className="hover:underline">All Groups</NavLink>
+                {user && (
+                  <>
+                    <NavLink to="/createGroup" className="hover:underline">Create Group</NavLink>
+                    <NavLink to="/myGroups" className="hover:underline">My Groups</NavLink>
+                  </>
+                )}
+            </div>
+
+          <div className="log-reg space-x-4">
+                    {!user ? (
             <>
               <NavLink to="/login" className="hover:underline">Login</NavLink>
               <NavLink to="/register" className="hover:underline">Register</NavLink>
@@ -43,7 +49,8 @@ const Navbar = () => {
               </div>
             </div>
           )}
-        </ul>
+        </div>
+       
       </div>
     </nav>
   );

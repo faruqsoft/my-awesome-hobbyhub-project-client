@@ -32,26 +32,30 @@ const MyGroups = () => {
  
 
 
-  const handleDelete = async (id) => {
-    const confirmDelete = window.confirm("Are you sure you want to delete this group?");
-    if (!confirmDelete) return;
+const handleDelete = async (id) => {
+  const confirm = window.confirm("Are you sure you want to delete this group?");
+  if (!confirm) return;
 
-    try {
-      const res = await fetch(`http://localhost:5000/groups/${id}`, {
-        method: "DELETE",
-      });
+  try {
+    const res = await fetch(`http://localhost:5000/groups/${id}`, {
+      method: "DELETE",
+    });
 
-      const data = await res.json();
-      if (data.deletedCount > 0) {
-        toast.success("Group deleted!");
-        setGroups((prev) => prev.filter((group) => group._id !== id)); // Remove from UI
-      } else {
-        toast.error("Failed to delete group");
-      }
-    } catch (err) {
-      toast.error("Server error during delete");
+    const data = await res.json();
+
+    if (res.ok && data.success) {
+      // ✅ Remove group from UI
+      setGroups((prev) => prev.filter((group) => group._id !== id));
+      toast.success("Group deleted successfully");
+    } else {
+      toast.error(data.message || "Failed to delete group");
     }
-  };
+  } catch (error) {
+    console.error("❌ Delete error:", error);
+    toast.error("Server error during delete");
+  }
+};
+
 
   if (loading) {
     return <div className="text-center mt-10">Loading your groups...</div>;
@@ -85,12 +89,13 @@ const MyGroups = () => {
                     <Link to={`/updateGroup/${group._id}`} className="btn btn-sm btn-warning mr-2">
                       Update
                     </Link>
-                    <button
-                      onClick={() => handleDelete(group._id)}
-                      className="btn btn-sm btn-error"
-                    >
-                      Delete
-                    </button>
+                  <button
+                    className="btn btn-sm btn-error"
+                    onClick={() => handleDelete(group._id)}
+                  >
+                    Delete
+                  </button>
+
                   </td>
                 </tr>
               ))}
