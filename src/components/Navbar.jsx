@@ -1,70 +1,116 @@
 import { Link, NavLink } from "react-router-dom";
-import { useContext } from "react";
-import { AuthContext } from "../context/AuthProvider"; // You'll implement this in Phase 3
-import { FiLogOut } from "react-icons/fi";
+import { useContext, useState } from "react";
+import { AuthContext } from "../context/AuthProvider";
+import { FiLogOut, FiMenu, FiX, FiMoon } from "react-icons/fi";
 
 const Navbar = () => {
   const { user, logout } = useContext(AuthContext);
+  const [isOpen, setIsOpen] = useState(false);
+  const [darkTheme, setDarkTheme] = useState(false);
+
+  const toggleMenu = () => setIsOpen(!isOpen);
+
+  const handleThemeToggle = () => {
+    setDarkTheme(!darkTheme);
+    document.documentElement.setAttribute("data-theme", !darkTheme ? "dark" : "light");
+  };
+
+  const navLinkStyle = ({ isActive }) =>
+    isActive
+      ? "text-blue-600 font-semibold underline"
+      : "hover:text-blue-500 transition";
 
   return (
-    <nav className="bg-blue-600 text-white shadow-md">
-      <div className="container mx-auto flex items-center justify-between p-4">
-          <div className="name space-x-2">
-                    <Link to="/" className="text-xl font-bold">🎨 HobbyHub</Link>
-                    {/* theme */}
-            <input
-                type="checkbox"
-                className="toggle"
-                onChange={(e) =>
-                  document.documentElement.setAttribute(
-                    "data-theme",
-                    e.target.checked ? "dark" : "light"
-                  )
-                }
-              />
+    <nav className="bg-gray-100 text-gray-800 border-b border-gray-300 shadow-sm">
+      <div className="container mx-auto px-4 py-6 flex items-center justify-between">
+        {/* Logo + Theme Toggle */}
+        <div className="flex items-center space-x-3">
+          <Link to="/" className="flex items-center space-x-2">
+            <img src="https://i.ibb.co/j97kPPM1/hobbyhub.png" alt="logo" className="h-6 w-6" />
+            <span className="text-2xl font-bold text-blue-700">HobbyHub</span>
+          </Link>
+          <button onClick={handleThemeToggle} className="text-xl text-blue-600 hover:text-blue-800">
+            <FiMoon />
+          </button>
+        </div>
 
-          </div>
+        {/* Hamburger Icon (Mobile) */}
+        <div className="md:hidden">
+          <button onClick={toggleMenu} className="text-gray-700 text-2xl">
+            {isOpen ? <FiX /> : <FiMenu />}
+          </button>
+        </div>
 
-       
-            <div className="middle-show space-x-4">
-                <NavLink to="/" className="hover:underline">Home</NavLink>
-                <NavLink to="/groups" className="hover:underline">All Groups</NavLink>
-                {user && (
-                  <>
-                    <NavLink to="/createGroup" className="hover:underline">Create Group</NavLink>
-                    <NavLink to="/myGroups" className="hover:underline">My Groups</NavLink>
-                  </>
-                )}
-            </div>
-
-          <div className="log-reg space-x-4">
-                    {!user ? (
+        {/* Nav Links (Desktop) */}
+        <div className="hidden md:flex items-center space-x-6 text-lg font-medium">
+          <NavLink to="/" className={navLinkStyle}>Home</NavLink>
+          <NavLink to="/groups" className={navLinkStyle}>All Groups</NavLink>
+          {user && (
             <>
-            
-              <NavLink to="/login" className="hover:underline">Login</NavLink>
-              <NavLink to="/register" className="hover:underline">Register</NavLink>
+              <NavLink to="/createGroup" className={navLinkStyle}>Create Group</NavLink>
+              <NavLink to="/myGroups" className={navLinkStyle}>My Groups</NavLink>
+            </>
+          )}
+        </div>
+
+        {/* Auth Buttons / Profile */}
+        <div className="hidden md:flex items-center space-x-4 text-sm">
+          {!user ? (
+            <>
+              <NavLink to="/login" className={navLinkStyle}>Login</NavLink>
+              <NavLink to="/register" className={navLinkStyle}>Register</NavLink>
             </>
           ) : (
             <div className="relative group">
               <img
                 src={user.photoURL}
                 alt="User"
-                className="w-8 h-8 rounded-full border-2"
+                className="w-8 h-8 rounded-full border-2 cursor-pointer"
               />
-              <div className="absolute hidden group-hover:block bg-white text-black p-2 rounded shadow top-4 right-0 z-10">
-                {user.displayName}
+              {/* Hover Dropdown */}
+              <div className="absolute hidden group-hover:block bg-white text-black text-sm p-3 rounded shadow-md right-0 mt-1 z-50 w-44 transition-all duration-300 ease-in-out">
+                <p className="mb-2 font-semibold">{user.displayName}</p>
                 <button
                   onClick={logout}
-                  className="block w-full text-left text-red-600 mt-2"
+                  className="text-red-600 hover:underline flex items-center"
                 >
-                  <FiLogOut className="inline mr-1" /> Logout
+                  <FiLogOut className="mr-1" /> Logout
                 </button>
               </div>
             </div>
           )}
         </div>
-       
       </div>
+
+      {/* Mobile Menu */}
+      {isOpen && (
+        <div className="md:hidden bg-gray-200 px-4 flex flex-col pb-4 text-lg space-y-3 text-gray-800">
+          <NavLink to="/" className={navLinkStyle}>Home</NavLink>
+          <NavLink to="/groups" className={navLinkStyle}>All Groups</NavLink>
+          {user && (
+            <>
+              <NavLink to="/createGroup" className={navLinkStyle}>Create Group</NavLink>
+              <NavLink to="/myGroups" className={navLinkStyle}>My Groups</NavLink>
+            </>
+          )}
+          {!user ? (
+            <>
+              <NavLink to="/login" className={navLinkStyle}>Login</NavLink>
+              <NavLink to="/register" className={navLinkStyle}>Register</NavLink>
+            </>
+          ) : (
+            <div className="mt-2">
+              <p>{user.displayName}</p>
+              <button
+                onClick={logout}
+                className="text-red-500 hover:underline flex items-center mt-1"
+              >
+                <FiLogOut className="mr-1" /> Logout
+              </button>
+            </div>
+          )}
+        </div>
+      )}
     </nav>
   );
 };

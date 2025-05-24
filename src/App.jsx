@@ -10,9 +10,12 @@ import PrivateRoute from './routes/PrivateRoute';
 import GroupDetails from "./pages/GroupDetails";
 import UpdateGroup from './pages/UpdateGroup';
 import NotFound from './pages/NotFound';
+import { Tooltip } from 'react-tooltip';
+import 'react-tooltip/dist/react-tooltip.css';
 
 function App() {
   return (
+    
     <Routes>
       <Route path="/" element={<Layout />}>
         <Route index element={<Home />} />
@@ -47,7 +50,8 @@ function App() {
           </PrivateRoute>
         } />
 
-
+           {/* Global Tooltip with animation and custom style */}
+     
     </Routes>
   );
 }

@@ -2,6 +2,8 @@
 import "react-responsive-carousel/lib/styles/carousel.min.css";
 import React, { useState, useEffect } from "react";
 import LoadingSpinner from "../components/LoadingSpinner";
+import { Tooltip } from "react-tooltip"; // ✅ Correct import
+import "react-tooltip/dist/react-tooltip.css"; 
 
 
 import Slider from "../components/Slider";
@@ -43,7 +45,8 @@ const Home = () => {
      <CustomerFed></CustomerFed>
 
      
-
+       {/* ✅ Tooltip Component */}
+      <Tooltip id="group-tooltip" place="top" className="z-50" />
      
     </div>
   );

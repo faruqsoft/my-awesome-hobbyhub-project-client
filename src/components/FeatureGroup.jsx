@@ -15,10 +15,11 @@ const FeatureGroup = () => {
   }, []);
 
   return (
-    <div className="max-w-6xl mx-auto p-4">
+    <div className="max-w-7xl mx-auto p-4">
       <h2 className="text-2xl font-bold my-6 text-center">Featured Groups</h2>
+
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {groups.map(group => (
+        {groups.map((group) => (
           <div key={group._id} className="card bg-base-100 shadow-xl">
             <figure>
               <img
@@ -28,9 +29,33 @@ const FeatureGroup = () => {
               />
             </figure>
             <div className="card-body">
-              <h3 className="text-xl font-bold">{group.groupName}</h3>
-              <p>{group.category}</p>
-              <Link to={`/group/${group._id}`} className="btn btn-sm btn-primary mt-2">
+              <h3
+                className="text-xl font-bold"
+                data-tooltip-id="global-tooltip"
+                data-tooltip-content={`Group: ${group.groupName}`}
+              >
+                {group.groupName}
+              </h3>
+
+              <p
+                data-tooltip-id="global-tooltip"
+                data-tooltip-content={`Category: ${group.category}`}
+              >
+                {group.category}
+              </p>
+              <p
+                data-tooltip-id="global-tooltip"
+                data-tooltip-content={`Category: ${group.startDate}`}
+              >
+                {group.startDate}
+              </p>
+
+              <Link
+                to={`/group/${group._id}`}
+                className="btn btn-sm btn-primary mt-2"
+                data-tooltip-id="global-tooltip"
+                data-tooltip-content="Click to view group details"
+              >
                 See More
               </Link>
             </div>
@@ -40,7 +65,12 @@ const FeatureGroup = () => {
 
       {/* View All Button */}
       <div className="text-center mt-6">
-        <Link to="/groups" className="btn btn-outline btn-primary">
+        <Link
+          to="/groups"
+          className="btn btn-outline btn-primary"
+          data-tooltip-id="global-tooltip"
+          data-tooltip-content="Explore all groups"
+        >
           View All
         </Link>
       </div>

@@ -1,4 +1,5 @@
 import React from "react";
+import { Fade} from "react-awesome-reveal";
 
 const faqs = [
   {
@@ -36,18 +37,22 @@ const faqs = [
 const FAQ = () => {
   return (
     <div className="px-6 py-12 bg-gray-50 rounded-lg mt-12">
-      <h2 className="text-3xl font-bold text-center mb-8 text-gray-800">Frequently Asked Questions</h2>
+    
+       <h2 className="text-3xl font-bold text-center mb-8 text-gray-800">Frequently Asked Questions</h2>
       <p className="text-center text-gray-600 mb-10">
         Everything you need to know about joining or creating groups on HobbyHub.
       </p>
+     
 
       <div className="max-w-4xl mx-auto space-y-6">
-        {faqs.map((faq, idx) => (
+      <Fade direction="up" triggerOnce>
+          {faqs.map((faq, idx) => (
           <div key={idx} className="bg-white p-6 rounded-lg shadow">
             <h3 className="text-xl font-semibold text-blue-600 mb-2">{faq.question}</h3>
             <p className="text-gray-700">{faq.answer}</p>
           </div>
         ))}
+      </Fade>
       </div>
     </div>
   );
