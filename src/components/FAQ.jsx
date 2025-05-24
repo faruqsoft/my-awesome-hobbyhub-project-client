@@ -1,5 +1,7 @@
 import React from "react";
 import { Fade} from "react-awesome-reveal";
+import { Typewriter } from 'react-simple-typewriter';
+
 
 const faqs = [
   {
@@ -38,7 +40,24 @@ const FAQ = () => {
   return (
     <div className="px-6 py-12 bg-gray-50 rounded-lg mt-12">
     
-       <h2 className="text-3xl font-bold text-center mb-8 text-gray-800">Frequently Asked Questions</h2>
+      
+
+<h2 className="text-3xl font-bold text-center mb-8 text-red-400">
+  <Typewriter
+    words={[
+      'Frequently Asked Questions',
+      'Still Curious?',
+      'Let Us Help You!',
+    ]}
+    loop={true}
+    cursor
+    cursorStyle="|"
+    typeSpeed={70}
+    deleteSpeed={50}
+    delaySpeed={1500}
+  />
+</h2>
+
       <p className="text-center text-gray-600 mb-10">
         Everything you need to know about joining or creating groups on HobbyHub.
       </p>

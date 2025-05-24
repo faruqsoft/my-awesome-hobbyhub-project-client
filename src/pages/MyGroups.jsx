@@ -59,7 +59,7 @@ const handleDelete = async (id) => {
 
 
   if (loading) {
-    return <div className="text-center mt-10">Loading your groups...</div>;
+    return <LoadingSpinner />;
   }
 
   return (

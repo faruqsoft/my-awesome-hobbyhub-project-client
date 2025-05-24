@@ -56,7 +56,7 @@ const FeatureGroup = () => {
                 data-tooltip-id="global-tooltip"
                 data-tooltip-content="Click to view group details"
               >
-                See More
+               View Details
               </Link>
             </div>
           </div>

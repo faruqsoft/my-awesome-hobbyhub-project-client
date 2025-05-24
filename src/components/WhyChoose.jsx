@@ -40,8 +40,8 @@ const WhyChoose = () => {
   return (
     <div className="mt-12 px-6">
       <Fade direction="down" triggerOnce>
-        <h2 className="text-3xl font-bold text-center mb-2 text-gray-300">Why Choose HobbyHub?</h2>
-        <p className="text-xl font-bold text-center mb-8 text-gray-300">
+        <h2 className="text-3xl font-bold text-center mb-2">Why Choose HobbyHub?</h2>
+        <p className="text-xl font-bold text-center mb-8 ">
           Discover how HobbyHub helps you connect, create, and grow your hobbies
         </p>
       </Fade>

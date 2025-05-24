@@ -1,5 +1,6 @@
-import React from 'react';
+import React from "react";
 import { Fade, Zoom } from "react-awesome-reveal";
+import { FaStar, FaStarHalfAlt, FaRegStar } from "react-icons/fa";
 
 const feedbacks = [
   {
@@ -40,31 +41,52 @@ const feedbacks = [
   },
 ];
 
+// ⭐ Helper function to render star icons
+const renderStars = (rating) => {
+  const fullStars = Math.floor(rating);
+  const stars = [];
+
+  for (let i = 1; i <= 5; i++) {
+    if (i <= fullStars) {
+      stars.push(<FaStar key={i} className="text-yellow-400 inline" />);
+    } else {
+      stars.push(<FaRegStar key={i} className="text-gray-300 inline" />);
+    }
+  }
+
+  return stars;
+};
+
 const CustomerFed = () => {
   return (
-    <div className="mt-12 p-6 bg-gray-100 rounded-lg">
-   
+    <div className="mt-12 px-4 py-10 bg-gray-100 rounded-lg">
       <Fade direction="down" triggerOnce>
-         <h2 className="text-3xl font-bold mb-6 text-center text-gray-800">What Our Members Say</h2>
-      <p className="text-center text-gray-600 mb-8">Hear from real HobbyHub users about their experiences connecting through hobbies</p>
+        <h2 className="text-3xl font-bold mb-3 text-center text-gray-800">What Our Members Say</h2>
+        <p className="text-center text-gray-600 mb-10">
+          Hear from real HobbyHub users about their experiences connecting through hobbies
+        </p>
       </Fade>
-      
+
       <Zoom cascade damping={0.1} triggerOnce>
         <div className="grid md:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-6">
           {feedbacks.map((feedback, idx) => (
-            <div key={idx} className="bg-white shadow-md rounded-lg p-6 text-center hover:shadow-lg transition">
+            <div
+              key={idx}
+              className="bg-white rounded-2xl p-6 shadow hover:shadow-lg transition duration-300 text-center"
+            >
               <img
                 src={feedback.image}
                 alt={feedback.name}
-                className="w-16 h-16 rounded-full mx-auto mb-4"
+                className="w-16 h-16 rounded-full mx-auto mb-4 border-2 border-primary"
               />
-              <h3 className="text-xl font-semibold mb-1">{feedback.name}</h3>
-              <p className="text-gray-600 mb-2">{`Rating: ${feedback.rating} stars`}</p>
-              <p className="text-gray-700">{feedback.feedback}</p>
+              <h3 className="text-lg font-semibold text-gray-800">{feedback.name}</h3>
+              <div className="flex justify-center items-center gap-1 mb-2 mt-1">
+                {renderStars(feedback.rating)}
+              </div>
+              <p className="text-sm text-gray-600">{feedback.feedback}</p>
             </div>
           ))}
         </div>
-      
       </Zoom>
     </div>
   );
