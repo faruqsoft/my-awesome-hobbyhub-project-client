@@ -14,7 +14,6 @@ const MyGroups = () => {
       fetch(`http://localhost:5000/myGroups?email=${user.email}`)
         .then((res) => res.json())
         .then((data) => {
-          console.log("Fetched groups:", data);
           setGroups(data);
           setIsLoading(false);
         })
@@ -25,78 +24,82 @@ const MyGroups = () => {
     }
   }, [user]);
 
-  if (loading || isLoading) {
-    return <LoadingSpinner />;
-  }
- console.log("Logged-in user email:", user?.email);
-  console.log("Fetched groups:", groups);
- 
+  const handleDelete = async (id) => {
+    const confirmDelete = window.confirm("Are you sure you want to delete this group?");
+    if (!confirmDelete) return;
 
+    try {
+      const res = await fetch(`http://localhost:5000/groups/${id}`, {
+        method: "DELETE",
+      });
 
-const handleDelete = async (id) => {
-  const confirm = window.confirm("Are you sure you want to delete this group?");
-  if (!confirm) return;
+      const data = await res.json();
 
-  try {
-    const res = await fetch(`http://localhost:5000/groups/${id}`, {
-      method: "DELETE",
-    });
-
-    const data = await res.json();
-
-    if (res.ok && data.success) {
-      // ✅ Remove group from UI
-      setGroups((prev) => prev.filter((group) => group._id !== id));
-      toast.success("Group deleted successfully");
-    } else {
-      toast.error(data.message || "Failed to delete group");
+      if (res.ok && data.success) {
+        setGroups((prev) => prev.filter((group) => group._id !== id));
+        toast.success("Group deleted successfully");
+      } else {
+        toast.error(data.message || "Failed to delete group");
+      }
+    } catch (error) {
+      console.error("Delete error:", error);
+      toast.error("Server error during delete");
     }
-  } catch (error) {
-    console.error("❌ Delete error:", error);
-    toast.error("Server error during delete");
-  }
-};
+  };
 
-
-  if (loading) {
+  if (loading || isLoading) {
     return <LoadingSpinner />;
   }
 
   return (
-    <div className="max-w-6xl mx-auto p-5">
-      <h2 className="text-2xl font-bold mb-4">My Created Groups</h2>
+    <div className="max-w-7xl mx-auto p-5">
+      <h2 className="text-3xl font-bold mb-6 text-center">My Created Groups</h2>
       {groups.length === 0 ? (
-        <p>You haven’t created any groups yet.</p>
+        <p className="text-center text-gray-500">You haven’t created any groups yet.</p>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="table table-zebra w-full">
-            <thead>
+        <div className="overflow-x-auto bg-white rounded-lg shadow-md">
+          <table className="min-w-full text-sm text-left text-gray-700">
+            <thead className="bg-gray-100 text-gray-600 uppercase text-xs">
               <tr>
-                <th>#</th>
-                <th>Group Name</th>
-                <th>Category</th>
-                <th>Start Date</th>
-                <th>Actions</th>
+                <th className="px-4 py-3">#</th>
+                <th className="px-4 py-3">Image</th>
+                <th className="px-4 py-3">Group Name</th>
+                <th className="px-4 py-3">Category</th>
+                <th className="px-4 py-3">Description</th>
+                <th className="px-4 py-3">Start Date</th>
+                <th className="px-4 py-3">Actions</th>
               </tr>
             </thead>
             <tbody>
               {groups.map((group, index) => (
-                <tr key={group._id}>
-                  <td>{index + 1}</td>
-                  <td>{group.groupName}</td>
-                  <td>{group.category}</td>
-                  <td>{group.startDate}</td>
-                  <td>
-                    <Link to={`/updateGroup/${group._id}`} className="btn btn-sm btn-warning mr-2">
+                <tr key={group._id} className="border-b hover:bg-gray-50 transition">
+                  <td className="px-4 py-3 font-medium">{index + 1}</td>
+                  <td className="px-4 py-3">
+                    <img
+                      src={group.image}
+                      alt={group.groupName}
+                      className="w-16 h-16 rounded object-cover border"
+                    />
+                  </td>
+                  <td className="px-4 py-3">{group.groupName}</td>
+                  <td className="px-4 py-3">{group.category}</td>
+                  <td className="px-4 py-3 max-w-xs truncate" title={group.description}>
+                    {group.description}
+                  </td>
+                  <td className="px-4 py-3">{group.startDate}</td>
+                  <td className="px-4 py-3 space-x-2">
+                    <Link
+                      to={`/updateGroup/${group._id}`}
+                      className="btn btn-sm bg-yellow-500 text-white hover:bg-yellow-600"
+                    >
                       Update
                     </Link>
-                  <button
-                    className="btn btn-sm btn-error"
-                    onClick={() => handleDelete(group._id)}
-                  >
-                    Delete
-                  </button>
-
+                    <button
+                      onClick={() => handleDelete(group._id)}
+                      className="btn btn-sm bg-red-500 text-white hover:bg-red-600"
+                    >
+                      Delete
+                    </button>
                   </td>
                 </tr>
               ))}

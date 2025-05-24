@@ -2,6 +2,7 @@ import { useEffect, useState, useContext } from "react";
 import { useParams } from "react-router-dom";
 import { AuthContext } from "../context/AuthProvider";
 import toast from "react-hot-toast";
+import LoadingSpinner from './../components/LoadingSpinner';
 
 const GroupDetails = () => {
   const { id } = useParams();
@@ -23,7 +24,7 @@ const GroupDetails = () => {
     toast.success("You have joined the group!");
   };
 
-  if (!group) return <div className="text-center py-20">Loading group details...</div>;
+  if (!group) return <LoadingSpinner />;
 
   return (
     <div className="max-w-4xl mx-auto p-5">

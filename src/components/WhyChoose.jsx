@@ -54,8 +54,8 @@ const WhyChoose = () => {
               className="bg-white shadow-md rounded-lg p-6 text-center hover:shadow-lg transition"
             >
               <div className="mb-3 flex justify-center">{feature.icon}</div>
-              <h3 className="text-xl font-semibold mb-1">{feature.title}</h3>
-              <p className="text-gray-600">{feature.description}</p>
+              <h3 className="text-2xl  text-gray-600 font-semibold mb-1">{feature.title}</h3>
+              <p className="text-gray-600 text-xl">{feature.description}</p>
             </div>
           ))}
         </div>

@@ -62,7 +62,7 @@ const CustomerFed = () => {
     <div className="mt-12 px-4 py-10 bg-gray-100 rounded-lg">
       <Fade direction="down" triggerOnce>
         <h2 className="text-3xl font-bold mb-3 text-center text-gray-800">What Our Members Say</h2>
-        <p className="text-center text-gray-600 mb-10">
+        <p className="text-center text-xl text-gray-600 mb-10">
           Hear from real HobbyHub users about their experiences connecting through hobbies
         </p>
       </Fade>
@@ -83,7 +83,7 @@ const CustomerFed = () => {
               <div className="flex justify-center items-center gap-1 mb-2 mt-1">
                 {renderStars(feedback.rating)}
               </div>
-              <p className="text-sm text-gray-600">{feedback.feedback}</p>
+              <p className="text-md text-gray-600">{feedback.feedback}</p>
             </div>
           ))}
         </div>
